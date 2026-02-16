@@ -1,0 +1,8 @@
+{
+  "name": "Agri Smart",
+  "description": "A comprehensive agricultural intelligence platform featuring real-time IoT monitoring, AI-driven crop disease diagnosis, market rates, and a multilingual voice assistant for farmers.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}

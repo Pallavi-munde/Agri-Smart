@@ -1,24 +1,23 @@
 
 import { GoogleGenAI, Modality } from "@google/genai";
 
-const API_KEY = process.env.API_KEY || '';
-
-export const getGeminiClient = () => {
-  return new GoogleGenAI({ apiKey: API_KEY });
-};
-
+/**
+ * Diagnostic analysis using Gemini 3 Pro for high-intelligence crop understanding.
+ */
 export const diagnoseCrop = async (imageBase64: string, language: string = 'en') => {
-  const ai = getGeminiClient();
-  const prompt = `Act as a professional agronomist. Analyze this crop image for diseases, nutrient deficiencies, or pest attacks. Provide:
-  1. Diagnosis Name
-  2. Confidence Level
-  3. Recommended Immediate Action
-  4. Prevention Tips
-  Please respond in ${language}. If no disease is found, confirm the crop health.`;
+  const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+  const prompt = `Act as a senior agronomist and crop pathologist. Analyze this image with clinical depth for an Indian farmer.
+  Respond in ${language}. 
+  Structure:
+  1. HEALTH SCORE: 0-100 (100 is optimal).
+  2. IDENTIFIED CONDITION: Name of disease/pest/deficiency.
+  3. SCIENTIFIC ANALYSIS: Why this is happening.
+  4. ACTION PLAN: Step-by-step immediate remedies (organic & chemical).
+  5. PREVENTION: Bio-security measures for the future.`;
 
   try {
     const response = await ai.models.generateContent({
-      model: 'gemini-3-flash-preview',
+      model: 'gemini-3-pro-preview',
       contents: {
         parts: [
           { inlineData: { mimeType: 'image/jpeg', data: imageBase64 } },
@@ -29,53 +28,101 @@ export const diagnoseCrop = async (imageBase64: string, language: string = 'en')
     return response.text;
   } catch (error) {
     console.error("Diagnosis error:", error);
-    return "Failed to analyze image. Please try again.";
+    return "The diagnostic engine is currently recalibrating. Please try again in a few moments.";
   }
 };
 
-export const analyzeSoilParameters = async (params: { 
-  n: number, 
-  p: number, 
-  k: number, 
-  ph: number, 
-  moisture: number, 
-  temp: number,
-  location?: string,
-  currentCrop?: string
-}, language: string = 'en') => {
-  const ai = getGeminiClient();
-  const prompt = `Act as a professional Soil Scientist and Agricultural Advisor. 
-  Given the following soil parameters:
-  - Nitrogen (N): ${params.n} mg/kg
-  - Phosphorus (P): ${params.p} mg/kg
-  - Potassium (K): ${params.k} mg/kg
-  - Soil pH: ${params.ph}
-  - Moisture: ${params.moisture}%
-  - Ambient Temperature: ${params.temp}°C
-  - Location: ${params.location || 'Unknown'}
-  - Current/Planned Crop: ${params.currentCrop || 'None specified'}
-
-  Provide a detailed report in ${language} including:
-  1. Soil Health Status: Evaluate the balance of nutrients.
-  2. Crop Suitability: Is the planned crop suitable? If not, what would grow best here?
-  3. Fertilizer Recommendation: Specific NPK adjustments needed.
-  4. Management Tips: pH correction if needed, and irrigation advice.
+/**
+ * Soil analysis using Gemini 3 Pro for complex nutrient reasoning.
+ */
+export const analyzeSoilParameters = async (params: any, language: string = 'en') => {
+  const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+  const prompt = `Act as a soil scientist. Analyze these field parameters for ${params.currentCrop || 'general cultivation'} in ${language}:
+  - N: ${params.n}, P: ${params.p}, K: ${params.k} mg/kg
+  - pH: ${params.ph}, Moisture: ${params.moisture}%, Temp: ${params.temp}°C.
   
-  Format the response with clear headings and professional advice.`;
+  Provide a detailed soil health certificate including specific N-P-K adjustment recommendations and irrigation strategy.`;
 
   try {
     const response = await ai.models.generateContent({
-      model: 'gemini-3-flash-preview',
+      model: 'gemini-3-pro-preview',
       contents: prompt
     });
     return response.text;
   } catch (error) {
     console.error("Soil analysis error:", error);
-    return "Failed to analyze parameters. Please check your network.";
+    return "Failed to process soil data. Please verify your sensor connections.";
   }
 };
 
-// Functions for Audio Encoding/Decoding for Live API
+/**
+ * Low-latency quick tips using Gemini Flash Lite for instantaneous dashboard feedback.
+ */
+export const getQuickTip = async (language: string = 'en') => {
+  const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+  const prompt = `Give a one-sentence, highly practical, and encouraging agricultural tip for a farmer in ${language}. 
+  Focus on sustainability, cost-saving, or yield optimization. No preamble or conversational filler.`;
+
+  try {
+    const response = await ai.models.generateContent({
+      model: 'gemini-flash-lite-latest',
+      contents: prompt
+    });
+    return response.text;
+  } catch (error) {
+    return "Monitoring soil moisture daily can save up to 20% on water costs.";
+  }
+};
+
+/**
+ * Expert chat using Gemini 3 Pro for deep conversational reasoning.
+ */
+export const chatWithExpert = async (history: any[], message: string, language: string = 'en') => {
+  const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+  const chat = ai.chats.create({
+    model: 'gemini-3-pro-preview',
+    config: {
+      systemInstruction: `You are the AgriSmart Chief Agronomist. Your goal is to help farmers maximize yield while maintaining soil health. 
+      Respond in ${language}. Use professional yet accessible terminology. If asked about prices, suggest checking the Market Rates tab.`,
+    }
+  });
+
+  try {
+    const response = await chat.sendMessage({ message });
+    return response.text;
+  } catch (error) {
+    return "I'm currently reviewing your field data. Please re-state your question.";
+  }
+};
+
+/**
+ * Voice transcription for creating campaigns using Gemini 3 Flash.
+ */
+export const transcribeAudio = async (audioBase64: string, language: string = 'en') => {
+  const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+  const prompt = `Transcribe the following agricultural audio memo accurately in ${language}. 
+  Clean up any stutters but keep the technical details. Only return the final transcription text.`;
+
+  try {
+    const response = await ai.models.generateContent({
+      model: 'gemini-3-flash-preview',
+      contents: {
+        parts: [
+          { inlineData: { mimeType: 'audio/wav', data: audioBase64 } },
+          { text: prompt }
+        ]
+      }
+    });
+    return response.text;
+  } catch (error) {
+    console.error("Transcription error:", error);
+    return "";
+  }
+};
+
+/**
+ * Audio encoding utilities for Live API and Transcription.
+ */
 export function encodeAudio(bytes: Uint8Array) {
   let binary = '';
   const len = bytes.byteLength;

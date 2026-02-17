@@ -30,7 +30,8 @@ const VoiceAssistant: React.FC<VoiceAssistantProps> = ({ language }) => {
 
   const startAssistant = async () => {
     setIsConnecting(true);
-    const ai = new GoogleGenAI({ apiKey: process.env.API_KEY || '' });
+    // Fix: Always use process.env.API_KEY directly for initialization
+    const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
 
     try {
       const inputCtx = new (window.AudioContext || (window as any).webkitAudioContext)({ sampleRate: 16000 });

@@ -20,6 +20,8 @@ export interface User {
   farmLocation?: string;
   phone?: string;
   cropType?: string;
+  landSize?: number; // in Acres
+  joinedDate?: string;
 }
 
 export interface SensorData {
@@ -41,6 +43,17 @@ export interface Campaign {
   imageUrl?: string;
   timestamp: string;
   likes: number;
+}
+
+export interface IoTDevice {
+  id: string;
+  name: string;
+  type: 'Soil Probe' | 'Weather Station' | 'Irrigation Controller';
+  status: 'Active' | 'Offline' | 'Syncing';
+  lastSeen: string;
+  battery: number;
+  data: Partial<SensorData>;
+  history?: Partial<SensorData>[];
 }
 
 export type Language = 'en' | 'hi' | 'mr';

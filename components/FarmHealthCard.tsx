@@ -16,11 +16,11 @@ const FarmHealthCard: React.FC<FarmHealthCardProps> = ({ data }) => {
   const getStatusColor = (value: number, type: string) => {
     switch (type) {
       case 'moisture':
-        return value < 30 ? 'text-rose-600 bg-rose-50 border-rose-100' : value < 50 ? 'text-amber-600 bg-amber-50 border-amber-100' : 'text-emerald-600 bg-emerald-50 border-emerald-100';
+        return value < 30 ? 'text-rose-600 bg-rose-50/50 border-rose-100' : value < 50 ? 'text-amber-600 bg-amber-50/50 border-amber-100' : 'text-emerald-600 bg-emerald-50/50 border-emerald-100';
       case 'ph':
-        return value < 6 || value > 7.5 ? 'text-rose-600 bg-rose-50 border-rose-100' : 'text-emerald-600 bg-emerald-50 border-emerald-100';
+        return value < 6 || value > 7.5 ? 'text-rose-600 bg-rose-50/50 border-rose-100' : 'text-emerald-600 bg-emerald-50/50 border-emerald-100';
       default:
-        return 'text-slate-600 bg-slate-50 border-slate-100';
+        return 'text-slate-600 bg-slate-50/50 border-slate-100';
     }
   };
 
@@ -28,9 +28,9 @@ const FarmHealthCard: React.FC<FarmHealthCardProps> = ({ data }) => {
     if (!previous) return null;
     const curr = latest[key] as number;
     const prev = previous[key] as number;
-    if (curr > prev) return <span className="text-emerald-500 font-bold ml-1">↑</span>;
-    if (curr < prev) return <span className="text-rose-500 font-bold ml-1">↓</span>;
-    return <span className="text-slate-300 font-bold ml-1">→</span>;
+    if (curr > prev) return <span className="text-emerald-500 font-extrabold ml-1">↑</span>;
+    if (curr < prev) return <span className="text-rose-500 font-extrabold ml-1">↓</span>;
+    return <span className="text-slate-300 font-extrabold ml-1">→</span>;
   };
 
   const metrics = [
@@ -44,43 +44,45 @@ const FarmHealthCard: React.FC<FarmHealthCardProps> = ({ data }) => {
 
   return (
     <div className="space-y-6">
-      <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
+      <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-4">
         {metrics.map((m, i) => {
           const statusStyle = getStatusColor(Number(m.value), m.key);
           return (
-            <div key={i} className={`p-5 rounded-[2rem] border-2 transition-all hover:scale-[1.02] ${statusStyle} shadow-sm`}>
-              <div className="flex justify-between items-start mb-2">
-                <span className="text-2xl">{m.icon}</span>
-                <span className="text-[10px] font-black uppercase tracking-tighter opacity-60">
+            <div key={i} className={`p-6 rounded-2xl border transition-all duration-300 hover:shadow-md ${statusStyle}`}>
+              <div className="flex justify-between items-start mb-4">
+                <div className="w-8 h-8 rounded-xl bg-white/50 flex items-center justify-center text-lg shadow-sm">
+                  {m.icon}
+                </div>
+                <div className="text-[10px] font-bold opacity-60">
                   {getTrend(m.key)}
-                </span>
+                </div>
               </div>
-              <p className="text-[10px] font-bold uppercase tracking-widest opacity-70 mb-1">{m.label}</p>
+              <p className="text-[10px] font-bold uppercase tracking-widest opacity-60 mb-2">{m.label}</p>
               <div className="flex items-baseline gap-1">
-                <span className="text-2xl font-black">{m.value}</span>
-                <span className="text-[10px] font-bold opacity-60">{m.unit}</span>
+                <span className="text-xl font-extrabold tracking-tight">{m.value}</span>
+                <span className="text-[9px] font-bold opacity-50">{m.unit}</span>
               </div>
             </div>
           );
         })}
       </div>
 
-      <div className="bg-white p-8 rounded-[3rem] shadow-sm border border-slate-100">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+      <div className="bg-white p-8 rounded-3xl shadow-sm border border-slate-100">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8">
           <div>
-            <h3 className="text-xl font-black text-slate-800 flex items-center gap-2">
-              <span>📈</span> 24h Field Trends
+            <h3 className="text-lg font-extrabold text-slate-800 flex items-center gap-2">
+              <span className="text-xl">📈</span> Historical Field Analytics
             </h3>
-            <p className="text-sm text-slate-400 font-medium">Monitoring Moisture & Temperature stability</p>
+            <p className="text-xs text-slate-400 font-medium mt-1 uppercase tracking-widest">Real-time Soil & Climate Trends</p>
           </div>
-          <div className="flex gap-2">
-            <div className="flex items-center gap-2 px-3 py-1 bg-cyan-50 rounded-full border border-cyan-100">
+          <div className="flex gap-3">
+            <div className="flex items-center gap-2 px-3 py-1.5 bg-cyan-50 rounded-lg border border-cyan-100">
               <span className="w-2 h-2 bg-cyan-500 rounded-full"></span>
-              <span className="text-[10px] font-black text-cyan-700 uppercase">Moisture</span>
+              <span className="text-[10px] font-bold text-cyan-700 uppercase tracking-tighter">Moisture Index</span>
             </div>
-            <div className="flex items-center gap-2 px-3 py-1 bg-rose-50 rounded-full border border-rose-100">
+            <div className="flex items-center gap-2 px-3 py-1.5 bg-rose-50 rounded-lg border border-rose-100">
               <span className="w-2 h-2 bg-rose-500 rounded-full"></span>
-              <span className="text-[10px] font-black text-rose-700 uppercase">Temp</span>
+              <span className="text-[10px] font-bold text-rose-700 uppercase tracking-tighter">Temperature</span>
             </div>
           </div>
         </div>
@@ -102,7 +104,7 @@ const FarmHealthCard: React.FC<FarmHealthCardProps> = ({ data }) => {
               <XAxis dataKey="timestamp" hide />
               <YAxis hide />
               <Tooltip
-                contentStyle={{ borderRadius: '16px', border: 'none', boxShadow: '0 20px 25px -5px rgb(0 0 0 / 0.1)' }}
+                contentStyle={{ borderRadius: '16px', border: 'none', boxShadow: '0 15px 25px -5px rgb(0 0 0 / 0.05)', fontSize: '12px', fontWeight: 'bold' }}
               />
               <Area type="monotone" dataKey="moisture" stroke="#06b6d4" strokeWidth={3} fillOpacity={1} fill="url(#colorMoisture)" />
               <Area type="monotone" dataKey="temperature" stroke="#f43f5e" strokeWidth={3} fillOpacity={1} fill="url(#colorTemp)" />

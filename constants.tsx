@@ -4,7 +4,8 @@ import React from 'react';
 export const UI_STRINGS = {
   en: {
     dashboard: 'Dashboard',
-    cropDoctor: 'Crop Doctor',
+    farmDoctor: 'Farm Doctor',
+    iotHub: 'IoT Hub',
     campaigns: 'Campaigns',
     adminPanel: 'Admin Panel',
     farmHealth: 'Farm Health',
@@ -18,7 +19,8 @@ export const UI_STRINGS = {
   },
   hi: {
     dashboard: 'डैशबोर्ड',
-    cropDoctor: 'क्रॉप डॉक्टर',
+    farmDoctor: 'फार्म डॉक्टर',
+    iotHub: 'आईओटी हब',
     campaigns: 'अभियान',
     adminPanel: 'एडमिन पैनल',
     farmHealth: 'खेत का स्वास्थ्य',
@@ -32,7 +34,8 @@ export const UI_STRINGS = {
   },
   mr: {
     dashboard: 'डॅशबोर्ड',
-    cropDoctor: 'क्रॉप डॉक्टर',
+    farmDoctor: 'फार्म डॉक्टर',
+    iotHub: 'आयओटी हब',
     campaigns: 'मोहीम',
     adminPanel: 'अॅडमिन पॅनेल',
     farmHealth: 'शेतीचे आरोग्य',

@@ -4,10 +4,13 @@ import Login from './pages/Login';
 import Register from './pages/Register';
 import AdminDashboard from './pages/AdminDashboard';
 import FarmerDashboard from './pages/FarmerDashboard';
-import CropDoctor from './pages/CropDoctor';
+import FarmDoctor from './pages/FarmDoctor';
+import IoTHub from './pages/IoTHub';
 import FarmerCampaigns from './pages/FarmerCampaigns';
+import MarketRates from './pages/MarketRates';
 import Sidebar from './components/Sidebar';
 import VoiceAssistant from './components/VoiceAssistant';
+import Chatbot from './components/Chatbot';
 import { UserRole, Language, User, ApplicationStatus } from './types';
 
 const App: React.FC = () => {
@@ -23,7 +26,7 @@ const App: React.FC = () => {
     if (saved) return JSON.parse(saved);
     return [
       { id: 'admin_1', name: 'System Admin', email: 'admin@agri.com', password: 'admin', role: UserRole.ADMIN, status: ApplicationStatus.APPROVED },
-      { id: 'farmer_1', name: 'Demo Farmer', email: 'farmer@agri.com', password: 'farmer', role: UserRole.FARMER, status: ApplicationStatus.APPROVED, farmLocation: 'Nashik, MH', phone: '+91 9999999999' }
+      { id: 'farmer_1', name: 'Demo Farmer', email: 'farmer@agri.com', password: 'farmer', role: UserRole.FARMER, status: ApplicationStatus.APPROVED, farmLocation: 'Nashik, MH', phone: '+91 9999999999', landSize: 15, joinedDate: new Date().toLocaleDateString() }
     ];
   });
 
@@ -53,7 +56,8 @@ const App: React.FC = () => {
       ...newUser as any,
       id: Date.now().toString(),
       role: UserRole.FARMER,
-      status: ApplicationStatus.PENDING
+      status: ApplicationStatus.PENDING,
+      joinedDate: new Date().toLocaleDateString()
     };
     setFarmers(prev => [...prev, fullUser]);
     setIsRegistering(false);
@@ -78,7 +82,10 @@ const App: React.FC = () => {
     } else {
       switch (activeTab) {
         case 'dashboard': return <FarmerDashboard language={language} user={user!} />;
-        case 'crop-doctor': return <CropDoctor language={language} />;
+        case 'farm-doctor': return <FarmDoctor language={language} />;
+        case 'iot-hub': return <IoTHub language={language} />;
+        case 'expert-chat': return <Chatbot language={language} />;
+        case 'market-rates': return <MarketRates language={language} />;
         case 'campaigns': return <FarmerCampaigns language={language} user={user!} />;
         default: return <FarmerDashboard language={language} user={user!} />;
       }
@@ -101,22 +108,26 @@ const App: React.FC = () => {
         onLogout={handleLogout}
       />
       
-      <main className="flex-1 p-8 lg:p-12 overflow-y-auto max-h-screen">
-        <header className="flex justify-between items-center mb-8">
-          <div>
-            <h2 className="text-sm font-bold text-emerald-600 uppercase tracking-wider">Welcome back, {user.name}</h2>
+      <main className="flex-1 ml-64 p-8 lg:p-12 overflow-y-auto max-h-screen relative">
+        <header className="flex justify-between items-center mb-12">
+          <div className="space-y-1">
+             <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Active Session</p>
+             <h2 className="text-sm font-black text-emerald-600 uppercase tracking-wider">{user.name}</h2>
           </div>
-          <div className="flex items-center gap-4 bg-white px-4 py-2 rounded-2xl shadow-sm border border-slate-100">
-            <span className="text-xs font-bold text-slate-400">LANGUAGE</span>
-            <select 
-              value={language}
-              onChange={(e) => setLanguage(e.target.value as Language)}
-              className="bg-transparent border-none focus:outline-none font-bold text-emerald-700 cursor-pointer text-sm"
-            >
-              <option value="en">English</option>
-              <option value="hi">हिंदी (Hindi)</option>
-              <option value="mr">मराठी (Marathi)</option>
-            </select>
+          <div className="flex items-center gap-6">
+            <div className="flex items-center gap-4 bg-white px-6 py-3 rounded-[1.5rem] shadow-sm border border-slate-100">
+              <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">LOCALE</span>
+              <select 
+                value={language}
+                onChange={(e) => setLanguage(e.target.value as Language)}
+                className="bg-transparent border-none focus:outline-none font-black text-emerald-700 cursor-pointer text-xs uppercase"
+              >
+                <option value="en">English</option>
+                <option value="hi">हिंदी</option>
+                <option value="mr">मराठी</option>
+              </select>
+            </div>
+            <div className="w-12 h-12 bg-white rounded-2xl flex items-center justify-center text-xl shadow-sm border border-slate-100">👤</div>
           </div>
         </header>
 
